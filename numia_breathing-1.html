@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Numia – Esercizi di Respirazione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1D7A78;
+    --teal-light: #2a9492;
+    --teal-pale: #e8f4f3;
+    --teal-mid: #b8d9d8;
+    --cream: #faf8f4;
+    --warm-gray: #8a8680;
+    --dark: #2a2825;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "DM Sans", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--teal);
+    padding: 28px 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.07) 0%, transparent 60%);
+  }
+  .logo-wrap {
+    background: white;
+    display: inline-block;
+    padding: 10px 22px 8px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .logo-wrap img { height: 28px; display: block; }
+  .header-title {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 300;
+    color: white; letter-spacing: 0.04em; line-height: 1.2;
+  }
+  .header-sub {
+    color: rgba(255,255,255,0.72);
+    font-size: 13px; font-weight: 300;
+    margin-top: 6px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── Card ── */
+  .card {
+    margin: 20px 16px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(29,122,120,0.09), 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card-header {
+    background: var(--teal);
+    padding: 20px 22px 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .card-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 300; color: white; flex-shrink: 0;
+  }
+  .card-title-wrap { flex: 1; }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 400; color: white;
+    letter-spacing: 0.02em; line-height: 1.1;
+  }
+  .card-subtitle {
+    font-size: 12px; color: rgba(255,255,255,0.68);
+    font-weight: 300; margin-top: 3px; letter-spacing: 0.04em;
+  }
+
+  /* ── Visual area ── */
+  .visual-area {
+    padding: 28px 22px 20px;
+    display: flex; justify-content: center; align-items: center;
+    background: var(--teal-pale);
+    min-height: 180px;
+  }
+
+  /* ── Cup animation — 16s cycle ── */
+  .cup-container { position: relative; width: 110px; height: 145px; }
+  .cup-svg { width: 100%; height: 100%; }
+  .water-fill {
+    transform-origin: bottom;
+    animation: fillCup 16s ease-in-out infinite;
+  }
+  @keyframes fillCup {
+    0%   { transform: scaleY(0.03); opacity: 0.55; }
+    50%  { transform: scaleY(1);    opacity: 1;    }
+    100% { transform: scaleY(0.03); opacity: 0.55; }
+  }
+
+  /* Cup labels — CSS-driven, in perfect sync with fillCup */
+  .cup-phase-wrap {
+    min-height: 22px; margin-bottom: 6px;
+    position: relative; text-align: center;
+  }
+  .cup-lbl {
+    position: absolute; left: 0; right: 0;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--teal);
+  }
+  .cup-lbl-inspira {
+    animation: lblInspira 16s linear infinite;
+  }
+  .cup-lbl-espira {
+    animation: lblEspira 16s linear infinite;
+  }
+  @keyframes lblInspira {
+    0%    { opacity: 1; }
+    44%   { opacity: 1; }
+    50%   { opacity: 0; }
+    95%   { opacity: 0; }
+    100%  { opacity: 1; }
+  }
+  @keyframes lblEspira {
+    0%    { opacity: 0; }
+    50%   { opacity: 0; }
+    56%   { opacity: 1; }
+    94%   { opacity: 1; }
+    100%  { opacity: 0; }
+  }
+
+  /* ── Wave labels ── */
+  .wave-label-row {
+    display: flex; justify-content: space-between;
+    padding: 0 6px; margin-top: 8px;
+  }
+  .wave-tag {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal);
+  }
+  .wave-count {
+    font-family: var(--font-display);
+    font-size: 32px; color: var(--teal);
+    font-weight: 300; line-height: 1;
+  }
+
+  /* ── Card body & shared content ── */
+  .card-body { padding: 20px 22px; }
+  .section-label {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--teal-pale);
+  }
+  .steps-list { list-style: none; margin-bottom: 18px; }
+  .steps-list li {
+    display: flex; gap: 10px; padding: 7px 0;
+    font-size: 14px; line-height: 1.5; color: #3a3835;
+    border-bottom: 1px solid #f0ede8;
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--teal-pale); color: var(--teal);
+    font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ── Benefits — long-form list ── */
+  .benefit-list { margin-bottom: 4px; }
+  .benefit-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0ede8;
+  }
+  .benefit-item:last-child { border-bottom: none; }
+  .benefit-item-title {
+    font-size: 13px; font-weight: 500;
+    color: var(--teal); margin-bottom: 3px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .benefit-item-title::before {
+    content: "◆"; font-size: 7px; opacity: 0.55; flex-shrink: 0;
+  }
+  .benefit-item-desc {
+    font-size: 13px; line-height: 1.6;
+    color: #4a4845; padding-left: 14px;
+  }
+
+  /* ── Footer row ── */
+  .footer-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    background: var(--teal-pale);
+    border-top: 1px solid #dde9e9;
+  }
+  .footer-label { font-size: 12px; color: var(--warm-gray); letter-spacing: 0.04em; }
+  .footer-val {
+    font-family: var(--font-display);
+    font-size: 22px; color: var(--teal); font-weight: 500;
+  }
+
+  /* ── Page footer ── */
+  .page-footer {
+    text-align: center; padding: 28px 24px 20px;
+    color: var(--warm-gray); font-size: 12px; letter-spacing: 0.04em;
+  }
+  .page-footer span { color: var(--teal); }
+
+  /* ── Bubbles ── */
+  @keyframes bubbleRise {
+    0%   { transform: translateY(0);    opacity: 0.28; }
+    100% { transform: translateY(-65px); opacity: 0;    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-wrap">
+    <img src="data:image/png;base64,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" alt="Numia">
+  </div>
+  <div class="header-title">Respira.<br>Ritrovati.</div>
+  <div class="header-sub">Esercizi di Respirazione Consapevole</div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     CARD 1 — RESPIRO DIAFRAMMATICO
+     Ciclo: 8s inspira + 8s espira = 16s
+════════════════════════════════════ -->
+<div class="card" id="card1">
+  <div class="card-header">
+    <div class="card-num">1</div>
+    <div class="card-title-wrap">
+      <div class="card-title">Respiro Diaframmatico</div>
+      <div class="card-subtitle">Respiro del Bicchiere — che si riempie e si svuota</div>
+    </div>
+  </div>
+
+  <div class="visual-area">
+    <div style="text-align:center">
+      <!-- Labels CSS-synced with fillCup animation -->
+      <div class="cup-phase-wrap">
+        <span class="cup-lbl cup-lbl-inspira">Inspira</span>
+        <span class="cup-lbl cup-lbl-espira">Espira</span>
+      </div>
+
+      <div class="cup-container" style="margin:0 auto;">
+        <svg class="cup-svg" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="cupClip">
+              <path d="M16 18 L84 18 L73 112 L27 112 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M16 18 L84 18 L73 112 L27 112 Z"
+                stroke="#1D7A78" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+          <g clip-path="url(#cupClip)">
+            <rect class="water-fill" x="12" y="18" width="76" height="94"
+                  fill="#1D7A78" opacity="0.22"/>
+          </g>
+          <circle cx="38" cy="85" r="2.2" fill="#1D7A78" opacity="0.28"
+                  style="animation: bubbleRise 4s 2s ease-in infinite"/>
+          <circle cx="58" cy="95" r="1.6" fill="#1D7A78" opacity="0.22"
+                  style="animation: bubbleRise 5s 0.8s ease-in infinite"/>
+          <circle cx="48" cy="75" r="1.4" fill="#1D7A78" opacity="0.18"
+                  style="animation: bubbleRise 6s 4s ease-in infinite"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="section-label">Come Praticare</div>
+    <ul class="steps-list">
+      <li><div class="step-num">1</div><div>Mano destra sull'addome, mano sinistra sul cuore.</div></li>
+      <li><div class="step-num">2</div><div>Inspira lentamente: prima la pancia, poi il petto — riempi il bicchiere.</div></li>
+      <li><div class="step-num">3</div><div>Espira lentamente: prima il petto, poi la pancia — svuota il bicchiere.</div></li>
+      <li><div class="step-num">4</div><div>Ritmo lento e fluido, senza forzare.</div></li>
+    </ul>
+
+    <div class="section-label">Benefici</div>
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-item-title">Riduce stress e ansia</div>
+        <div class="benefit-item-desc">Abbassa i livelli di cortisolo — il principale ormone dello stress — e attiva la risposta di rilassamento del sistema nervoso, con effetto calmante immediato.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-item-title">Migliora focus e umore</div>
+        <div class="benefit-item-desc">La pratica regolare è associata a una maggiore attenzione sostenuta, più chiarezza mentale e un umore più stabile nel corso della giornata.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-item-title">Favorisce il sonno</div>
+        <div class="benefit-item-desc">Praticato prima di andare a dormire, aiuta a migliorare la qualità del sonno calando gradualmente l'attività del sistema nervoso e preparando il corpo al riposo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <div><div class="footer-label">RIPETI</div><div class="footer-val">3–11 min</div></div>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C8.48 4 4 8.48 4 14s4.48 10 10 10 10-4.48 10-10S19.52 4 14 4zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#1D7A78" opacity="0.4"/></svg>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     CARD 2 — ESPIRO PIÙ LUNGO
+     Inspira 4s (33%) + Espira 8s (67%) = 12s
+     calcMode=linear per velocità uniforme
+════════════════════════════════════ -->
+<div class="card" id="card2">
+  <div class="card-header">
+    <div class="card-num">2</div>
+    <div class="card-title-wrap">
+      <div class="card-title">Espiro Più Lungo</div>
+      <div class="card-subtitle">Estendi l'espirazione fino al doppio dell'inspirazione</div>
+    </div>
+  </div>
+
+  <div class="visual-area">
+    <div style="width:100%; max-width:300px; text-align:center;">
+      <svg viewBox="0 0 300 115" xmlns="http://www.w3.org/2000/svg" style="width:100%; overflow:visible;">
+        <defs>
+          <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   style="stop-color:#1D7A78;stop-opacity:0"/>
+            <stop offset="16%"  style="stop-color:#1D7A78;stop-opacity:0.35"/>
+            <stop offset="35%"  style="stop-color:#1D7A78;stop-opacity:0.18"/>
+            <stop offset="55%"  style="stop-color:#1D7A78;stop-opacity:0.55"/>
+            <stop offset="100%" style="stop-color:#1D7A78;stop-opacity:0"/>
+          </linearGradient>
+        </defs>
+        <line x1="5" y1="90" x2="295" y2="90"
+              stroke="#1D7A78" stroke-width="1" opacity="0.15" stroke-dasharray="3,4"/>
+        <!-- Hump 1 inspira 4s: x 5→100, peak (52,18) -->
+        <!-- Hump 2 espira  8s: x 100→295, peak (197,5) — più larga e più alta -->
+        <path id="wavepath"
+              d="M 5 90 Q 52 18 100 90 Q 197 -8 295 90"
+              fill="none" stroke="#1D7A78" stroke-width="2.5"
+              stroke-linecap="round" opacity="0.55"/>
+        <path d="M 5 90 Q 52 18 100 90 Q 197 -8 295 90 L 295 92 L 5 92 Z"
+              fill="url(#wg1)" opacity="0.4"/>
+        <text x="52" y="12" text-anchor="middle"
+              font-size="15" fill="#1D7A78" font-family="Cormorant Garamond" font-weight="500"
+              opacity="0.9">4</text>
+        <text x="197" y="0" text-anchor="middle"
+              font-size="15" fill="#1D7A78" font-family="Cormorant Garamond" font-weight="500"
+              opacity="0.9">8</text>
+        <!-- dot: 12s total, linear = even speed within each segment -->
+        <circle r="7" fill="#1D7A78" opacity="0.9">
+          <animateMotion dur="12s" repeatCount="indefinite"
+                         keyTimes="0;0.333;1"
+                         calcMode="linear">
+            <mpath href="#wavepath"/>
+          </animateMotion>
+        </circle>
+        <circle r="13" fill="#1D7A78" opacity="0.12">
+          <animateMotion dur="12s" repeatCount="indefinite"
+                         keyTimes="0;0.333;1"
+                         calcMode="linear">
+            <mpath href="#wavepath"/>
+          </animateMotion>
+        </circle>
+      </svg>
+      <div class="wave-label-row">
+        <div style="text-align:left">
+          <div class="wave-tag">Inspira</div>
+          <div class="wave-count">4</div>
+        </div>
+        <div style="text-align:right">
+          <div class="wave-tag">Espira</div>
+          <div class="wave-count">8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="section-label">Come Praticare</div>
+    <ul class="steps-list">
+      <li><div class="step-num">1</div><div>Siediti comodamente con la schiena dritta e le spalle rilassate.</div></li>
+      <li><div class="step-num">2</div><div>Inspira lentamente dal naso contando fino a <strong>4</strong>.</div></li>
+      <li><div class="step-num">3</div><div>Espira dal naso contando fino a <strong>8</strong>, lentamente e senza sforzo.</div></li>
+      <li><div class="step-num">4</div><div>Se 4–8 è troppo, inizia con 3–6 o 2–4 e allunga gradualmente fino al doppio dell'inspirazione.</div></li>
+      <li><div class="step-num">5</div><div>Mantieni il respiro morbido e continuo, senza trattenere l'aria.</div></li>
+    </ul>
+
+    <div class="section-label">Benefici</div>
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-item-title">Attiva il sistema nervoso parasimpatico</div>
+        <div class="benefit-item-desc">L'espirazione prolungata stimola il nervo vago, che rilascia acetilcolina per rallentare il battito cardiaco e abbassare la pressione sanguigna — segnalando al cervello che sei al sicuro.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-item-title">Interrompe il ciclo dello stress</div>
+        <div class="benefit-item-desc">Le espirazioni lunghe interrompono il pattern del respiro rapido e superficiale tipico dell'ansia, abbassando i livelli di cortisolo e aiutandoti a sentirti più radicato e meno reattivo.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-item-title">Migliora lucidità e decisioni</div>
+        <div class="benefit-item-desc">Solo 2 minuti di respirazione profonda con espirazioni allungate possono aumentare la variabilità della frequenza cardiaca (HRV), migliorando la chiarezza mentale e le performance cognitive.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <div><div class="footer-label">RIPETI</div><div class="footer-val">3–11 min</div></div>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C8.48 4 4 8.48 4 14s4.48 10 10 10 10-4.48 10-10S19.52 4 14 4zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#1D7A78" opacity="0.4"/></svg>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     CARD 3 — RESPIRO QUADRATO
+     Inspira sx · Trattieni sopra · Espira dx · Trattieni sotto
+     4s per lato = 16s totale
+════════════════════════════════════ -->
+<div class="card" id="card3">
+  <div class="card-header">
+    <div class="card-num">3</div>
+    <div class="card-title-wrap">
+      <div class="card-title">Respiro Quadrato</div>
+      <div class="card-subtitle">Box Breathing · 4 × 4 × 4 × 4</div>
+    </div>
+  </div>
+
+  <div class="visual-area">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+         style="width:220px; height:220px; overflow:visible;">
+      <rect x="48" y="38" width="104" height="104" rx="9"
+            fill="none" stroke="#1D7A78" stroke-width="1" opacity="0.18"/>
+      <rect x="55" y="45" width="90" height="90" rx="5"
+            fill="none" stroke="#1D7A78" stroke-width="2" opacity="0.45"/>
+      <circle cx="55"  cy="45"  r="3.5" fill="#1D7A78" opacity="0.35"/>
+      <circle cx="145" cy="45"  r="3.5" fill="#1D7A78" opacity="0.35"/>
+      <circle cx="145" cy="135" r="3.5" fill="#1D7A78" opacity="0.35"/>
+      <circle cx="55"  cy="135" r="3.5" fill="#1D7A78" opacity="0.35"/>
+      <!-- LEFT: INSPIRA -->
+      <text x="38" y="90" text-anchor="middle"
+            transform="rotate(-90, 38, 90)"
+            font-family="DM Sans, sans-serif"
+            font-size="10" font-weight="500" letter-spacing="1.5"
+            fill="#1D7A78" opacity="0.9">INSPIRA</text>
+      <path d="M 52 105 L 52 75" stroke="#1D7A78" stroke-width="1.2"
+            stroke-dasharray="2,3" opacity="0.3"/>
+      <polygon points="52,70 49,78 55,78" fill="#1D7A78" opacity="0.3"/>
+      <!-- TOP: TRATTIENI -->
+      <text x="100" y="32" text-anchor="middle"
+            font-family="DM Sans, sans-serif"
+            font-size="10" font-weight="500" letter-spacing="1.5"
+            fill="#1D7A78" opacity="0.9">TRATTIENI</text>
+      <path d="M 68 48 L 128 48" stroke="#1D7A78" stroke-width="1.2"
+            stroke-dasharray="2,3" opacity="0.3"/>
+      <polygon points="133,48 125,45 125,51" fill="#1D7A78" opacity="0.3"/>
+      <!-- RIGHT: ESPIRA -->
+      <text x="162" y="90" text-anchor="middle"
+            transform="rotate(90, 162, 90)"
+            font-family="DM Sans, sans-serif"
+            font-size="10" font-weight="500" letter-spacing="1.5"
+            fill="#1D7A78" opacity="0.9">ESPIRA</text>
+      <path d="M 148 75 L 148 105" stroke="#1D7A78" stroke-width="1.2"
+            stroke-dasharray="2,3" opacity="0.3"/>
+      <polygon points="148,110 145,102 151,102" fill="#1D7A78" opacity="0.3"/>
+      <!-- BOTTOM: TRATTIENI -->
+      <text x="100" y="155" text-anchor="middle"
+            font-family="DM Sans, sans-serif"
+            font-size="10" font-weight="500" letter-spacing="1.5"
+            fill="#1D7A78" opacity="0.9">TRATTIENI</text>
+      <path d="M 132 132 L 72 132" stroke="#1D7A78" stroke-width="1.2"
+            stroke-dasharray="2,3" opacity="0.3"/>
+      <polygon points="67,132 75,129 75,135" fill="#1D7A78" opacity="0.3"/>
+      <!-- dot path: bottom-left UP → RIGHT → DOWN → LEFT, 4s/side -->
+      <path id="squarePath"
+            d="M 55 135 L 55 45 L 145 45 L 145 135 Z"
+            fill="none" stroke="none"/>
+      <circle r="14" fill="#1D7A78" opacity="0.10">
+        <animateMotion dur="16s" repeatCount="indefinite"
+                       keyTimes="0;0.25;0.5;0.75;1" calcMode="linear">
+          <mpath href="#squarePath"/>
+        </animateMotion>
+      </circle>
+      <circle r="8" fill="#1D7A78">
+        <animateMotion dur="16s" repeatCount="indefinite"
+                       keyTimes="0;0.25;0.5;0.75;1" calcMode="linear">
+          <mpath href="#squarePath"/>
+        </animateMotion>
+      </circle>
+    </svg>
+  </div>
+
+  <div class="card-body">
+    <div class="section-label">Come Praticare</div>
+    <ul class="steps-list">
+      <li><div class="step-num">1</div><div>Inspira per <strong>4 conti</strong>.</div></li>
+      <li><div class="step-num">2</div><div>Trattieni a polmoni pieni per <strong>4 conti</strong>.</div></li>
+      <li><div class="step-num">3</div><div>Espira per <strong>4 conti</strong>.</div></li>
+      <li><div class="step-num">4</div><div>Trattieni a polmoni vuoti per <strong>4 conti</strong>.</div></li>
+      <li><div class="step-num">5</div><div>Ripeti mantenendo lo stesso ritmo costante.</div></li>
+    </ul>
+
+    <div class="section-label">Benefici</div>
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-item-title">Regolazione emotiva sul posto di lavoro</div>
+        <div class="benefit-item-desc">Agisce come un'ancora nei momenti ad alta tensione: aiuta a gestire frustrazione, ansia acuta o sovraccarico mentale, riportando lucidità prima di una riunione importante o di una decisione difficile.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-item-title">Performance sotto pressione</div>
+        <div class="benefit-item-desc">Questa tecnica è impiegata dai Navy SEALs e dagli atleti professionisti per mantenere calma e lucidità nelle situazioni ad alto stress. Ideale prima di presentazioni, negoziazioni o momenti critici.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-item-title">Pressione arteriosa e recupero fisico</div>
+        <div class="benefit-item-desc">La respirazione controllata e ritmica attiva una risposta fisiologica che rallenta il battito cardiaco e riduce la pressione arteriosa, contrastando gli effetti fisici accumulati durante una giornata lavorativa intensa.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <div><div class="footer-label">RIPETI</div><div class="footer-val">3–5 min</div></div>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C8.48 4 4 8.48 4 14s4.48 10 10 10 10-4.48 10-10S19.52 4 14 4zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#1D7A78" opacity="0.4"/></svg>
+  </div>
+</div>
+
+
+<!-- PAGE FOOTER -->
+<div class="page-footer">
+  Con cura per il tuo benessere &nbsp;·&nbsp; <span>numia</span>
+</div>
+
+<!-- ATTRIBUTION -->
+<div style="
+  margin: 0 16px 40px;
+  border-top: 1px solid #dde9e9;
+  padding-top: 24px;
+  display: flex; align-items: center; gap: 18px;
+">
+  <img src="data:image/png;base64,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"
+       alt="Pausa Milano"
+       style="width:58px; height:58px; border-radius:8px; flex-shrink:0; display:block;">
+  <div>
+    <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase;
+                color:#8a8680; margin-bottom:4px; font-family:'DM Sans',sans-serif; font-weight:500;">
+      Contenuto creato in esclusiva per
+    </div>
+    <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:17px;
+                font-weight:400; color:#1D7A78; letter-spacing:0.03em; line-height:1.2;">
+      numia
+    </div>
+    <div style="font-size:11px; color:#8a8680; margin-top:3px;
+                font-family:'DM Sans',sans-serif; font-weight:300;">
+      da <a href="https://pausamilano.com" target="_blank"
+            style="color:#1D7A78; text-decoration:none; font-weight:400;">pausamilano.com</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
